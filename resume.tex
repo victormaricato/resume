@@ -1,151 +1,94 @@
 \documentclass[11pt,a4paper]{article}
-
-% Packages
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[margin=1.5cm, top=1.2cm, bottom=1cm]{geometry}
-\usepackage{charter} % Serif font similar to the reference
+\usepackage[margin=1.5cm,top=1.2cm,bottom=1.15cm]{geometry}
+\usepackage{charter}
 \usepackage{hyperref}
-\usepackage{xcolor}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{setspace}
-
-% Colors
-\definecolor{linkcolor}{HTML}{000000}
-
-% Hyperlink setup
-\hypersetup{
-    colorlinks=true,
-    linkcolor=linkcolor,
-    urlcolor=linkcolor,
-}
-
-% Remove page numbers
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{hidelinks,pdfauthor={Victor Maricato},pdftitle={Victor Maricato - Machine Learning Engineer}}
 \pagenumbering{gobble}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
 
-% Custom section command matching the reference style
-% Line ABOVE the section name, section name on left margin
+% Keep the date and description columns aligned across sections.
 \newcommand{\cvsection}[1]{%
-    \vspace{0.5em}
-    \noindent
-    \begin{minipage}[t]{2.5cm}
-        \rule{2cm}{0.4pt}\\[0.1em]
-        {\large #1}
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[t]{14cm}
-        \vspace{1.1em}
-    \end{minipage}
-    \vspace{0em}
+    \par\addvspace{0.64em}%
+    \rule{2cm}{0.4pt}\\[-0.05em]%
+    {\large\textbf{#1}}\par\nobreak\vspace{0.15em}%
 }
-
-% Entry with date, title, subtitle, and description
-\newcommand{\cventry}[4]{%
-    \noindent
-    \begin{minipage}[t]{2.5cm}
-        \raggedleft
-        \small #1
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[t]{14cm}
-        \textbf{#2}\\
-        \textit{#3}\\[0.1em]
-        #4
-    \end{minipage}
-    \vspace{0.3em}
-}
-
-% Entry without description (for education, simple items)
-\newcommand{\cventrysimple}[3]{%
-    \noindent
-    \begin{minipage}[t]{2.5cm}
-        \raggedleft
-        \small #1
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[t]{13.5cm}
-        \textbf{#2}\\
-        #3
-    \end{minipage}
-    \vspace{0.4em}
-}
-
-% Single line entry (for awards, languages)
 \newcommand{\cvline}[2]{%
-    \noindent
-    \begin{minipage}[t]{2.5cm}
-        \raggedleft
-        \small #1
-    \end{minipage}%
-    \hfill
-    \begin{minipage}[t]{14cm}
-        #2
-    \end{minipage}
-    \vspace{0.1em}
+    \par\noindent
+    \begin{minipage}[t]{3.65cm}
+        \raggedleft\small #1
+    \end{minipage}\hfill
+    \begin{minipage}[t]{13.95cm}
+        \raggedright #2
+    \end{minipage}\par
 }
+\newcommand{\cventry}[4]{%
+    \cvline{#1}{\textbf{#2}\enspace\textit{#3}\\[0.08em]#4}%
+    \vspace{0.75em}%
+}
+\newcommand{\cvlink}[2]{\href{#1}{\underline{#2}}}
 
 \begin{document}
 
-% Header
-\noindent
-\begin{minipage}[t]{0.55\textwidth}
-    {\fontsize{34}{40}\selectfont\textbf{Victor Maricato}}
-\end{minipage}%
-\hfill
-\begin{minipage}[t]{0.42\textwidth}
-    \raggedleft
-    \small
+\begin{minipage}[c]{0.54\textwidth}
+    {\fontsize{32}{37}\selectfont\textbf{Victor Maricato}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}
+    \raggedleft\small
     \href{mailto:maricatovictor@gmail.com}{maricatovictor@gmail.com}\\
-    \href{https://victormaricato.me}{\underline{victormaricato.me}} · \href{https://linkedin.com/in/victormaricato}{\underline{LinkedIn}} · \href{https://github.com/victormaricato}{\underline{GitHub}}
+    \cvlink{https://victormaricato.me}{victormaricato.me} · \cvlink{https://www.linkedin.com/in/victormaricato/}{LinkedIn} · \cvlink{https://github.com/victormaricato}{GitHub}
 \end{minipage}
 
-% Employment
-\cvsection{Employment}
+\cvsection{Experience}
 
-\cventry{02/2026 -- present}{Uber}{Senior Machine Learning Engineer}{}
+\cventry{Sep 2026 -- Present}{Uber}{Senior Machine Learning Engineer}
+    {Cut post-training costs by a factor of 90 in three months. Built a company-wide framework for reward modeling and preference alignment across small language models and decision models. Recovered 4\% of Uber Eats \textit{Order Again} sales by resolving ambiguous catalog matches.}
 
-\cventry{09/2022 -- 01/2026}{Upwork}{
-    \newline \textnormal{Senior Machine Learning Engineer (01/2024 -- 01/2026)}
-    \newline \textnormal{Machine Learning Engineer (09/2022 -- 01/2024)}}
-    {Drove >\$60M revenue impact using Small Language Models with <200ms latency. Led development of internal RAG model for chat and proposal generation (\href{https://www.upwork.com/uma}{\underline{Upwork Uma}}). Fine-tuned SLM for function calling with query decomposition and reformulation; integrated multi-source data pipelines and built LLM-as-Judge evaluation framework. Published at EMNLP 2025: \href{https://aclanthology.org/2025.emnlp-industry.154/}{\underline{DispatchQA}}.}
+\cventry{Dec 2025 -- Sep 2026}{Sciene}{Lead Machine Learning Engineer}
+    {Grew the ML team from one to five engineers. Set the startup's AI strategy and led product experiments that helped it break even in two quarters.}
 
-\cventry{09/2020 -- 09/2022}{Mendelics}{Genomics Data Scientist}{Built variant prediction model for Brazil's public healthcare using protein language models fine-tuned on local population data. Integrated AI into Cromwell/Snakemake pipelines. Deployed SARS-CoV-2 variant identification pipeline; contributed to PANGOLIN.}
+\cventry{Sep 2022 -- Dec 2025}{Upwork}{Staff Machine Learning Engineer}
+    {Promoted from ML Engineer to Senior (Jan 2024) and Staff (Sep 2024). Delivered over \$60M in revenue impact with small language models. Fine-tuned models to interpret marketplace search queries in under 250~ms.\\
+    Led development of retrieval-augmented generation (RAG) for chat and proposal writing in \cvlink{https://www.upwork.com/uma}{Uma}. Enabled Uma to call platform functions, built data pipelines and evaluated responses with LLM judges.}
 
-\cventry{04/2019 -- 08/2020}{OLX}{Data Scientist Intern}{Churn prediction, image-based category suggestions, Bayesian analysis for ad optimization.}
+\cventry{Sep 2020 -- Sep 2022}{Mendelics}{Genomics Data Scientist}
+    {Deployed a pathogenic variant predictor with physicians and geneticists. Integrated protein language models into Cromwell and Snakemake workflows.}
 
-\cventry{12/2017 -- 04/2019}{Shell}{Research Engineer (Biotechnology)}{Increased bioproduct yield by 27.4\% through Deep Learning regression models.}
+\cventry{Apr 2019 -- Sep 2020}{OLX Brasil}{Data Scientist Intern}
+    {Built models to predict churn and suggest listing categories from images. Applied GRUs and Transformers to natural language processing tasks.}
 
-% Projects
-\cvsection{Projects}
+\cventry{Dec 2017 -- Apr 2019}{Shell}{Biotechnology Data Scientist}
+    {Increased bioproduct yield by 27.4\% using experimental design and machine learning. Developed infrared spectroscopy models to detect chemical compounds.}
 
-\cventry{2026}{\href{https://focusy.co}{\underline{Focusy.co}}}{Founder}{Reading assistant for faster reading and better understanding of content.}
-
-\cventry{2024 -- 2025}{\href{https://kannel.ai}{\underline{Kannel.AI}}}{Founder}{Speech-to-text with prompt-guided and formatted transcription.}
-
-% Education
 \cvsection{Education}
 
-\cventrysimple{2024 -- 2025}{MSc Medical Science · MSc Science}{Karolinska Institute · Stockholm University}
+\cvline{2024 -- 2025}{\textbf{Graduate studies in Health Informatics}\\Karolinska Institutet and Stockholm University (joint program)}
+\cvline{2019 -- 2023}{\textbf{BSc in Information Systems} · Federal University of the State of Rio de Janeiro}
+\cvline{2020 -- 2021}{\textbf{Visiting Student in Computer Science (AI)} · Heriot-Watt University}
+\cvline{2014 -- 2018}{\textbf{Technical Degree in Biotechnology} · Federal Institute of Rio de Janeiro}
 
-\cventrysimple{2019 -- 2023}{BSc Information Systems}{Federal University of Rio de Janeiro}
+\cvsection{Research and selected publications}
 
-\cventrysimple{2020 -- 2021}{Visiting Student in Computer Science (AI)}{Heriot-Watt University}
+\cvline{Jan 2022 -- Nov 2023}{\textbf{MIT CSAIL} · Undergraduate Research Assistant (volunteer)\\
+    Researched protein language models for variant prediction and drug design.}
+\vspace{0.25em}
+\cvline{2026}{\cvlink{https://arxiv.org/pdf/2608.00144}{Leak It} · Training-data extraction from black-box language models}
+\cvline{2026}{\cvlink{https://www.biorxiv.org/content/10.64898/2026.06.05.729843v1}{GLOF} · A benchmark for gain- and loss-of-function missense variants}
+\cvline{2025}{\cvlink{https://aclanthology.org/2025.emnlp-industry.154/}{DispatchQA} · Function calling in e-commerce · EMNLP Industry Track}
+\cvline{}{\cvlink{https://scholar.google.com/citations?user=WaAoUqsAAAAJ}{More publications on Google Scholar}}
 
-\cventrysimple{2014 -- 2018}{Technical Degree in Biotechnology}{Federal Institute of Rio de Janeiro}
+\cvsection{Projects and skills}
 
-% Additional
-\cvsection{Additional}
-
-\cvline{2022 -- 2023}{\textbf{Research Assistant} · MIT CSAIL (Part-time)}
-
-\cvline{2022}{\textbf{Google's Advanced Solutions Lab: Machine Learning}}
-
-\cvline{Languages}{English (Fluent, TOEFL 102) · German (Intermediate) · Portuguese (Native)}
-
-% Publications
-\cvsection{Publications}
-
-\cvline{}{See \href{https://scholar.google.com/citations?user=WaAoUqsAAAAJ}{\underline{Google Scholar}}}
+\cvline{2026}{Founded \cvlink{https://focusy.co}{Focusy}, a reading assistant for comprehension and speed.}
+\cvline{2024 -- 2025}{Founded \cvlink{https://kannel.ai}{Kannel.AI}, a speech-to-text tool that formats transcripts from prompts.}
+\cvline{Other project}{\cvlink{https://enhancv.me}{enhancv.me}}
+\cvline{Technical}{Python, SQL, Azure Databricks, LLM fine-tuning, model evaluation, MLOps}
+\cvline{Training}{Google Advanced Solutions Lab · DeepLearning.AI LLMOps}
+\cvline{Languages}{Portuguese (native) · English (fluent, TOEFL 102) · German (intermediate)}
 
 \end{document}
