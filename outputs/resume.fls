@@ -117,6 +117,8 @@ INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchr8t.tfm
 INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchb8t.tfm
 INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchb8t.tfm
 INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchri8t.tfm
+INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchb8t.tfm
+INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchri8t.tfm
 INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchr8c.tfm
 INPUT /opt/texlive/texdir/texmf-dist/fonts/vf/bitstrea/charter/bchb8t.vf
 INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchb8r.tfm
@@ -133,6 +135,10 @@ INPUT /opt/texlive/texdir/texmf-dist/fonts/vf/bitstrea/charter/bchri8t.vf
 INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchri8r.tfm
 INPUT /opt/texlive/texdir/texmf-dist/fonts/vf/bitstrea/charter/bchr8t.vf
 INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchr8r.tfm
+INPUT /opt/texlive/texdir/texmf-dist/fonts/vf/bitstrea/charter/bchb8t.vf
+INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchb8r.tfm
+INPUT /opt/texlive/texdir/texmf-dist/fonts/vf/bitstrea/charter/bchri8t.vf
+INPUT /opt/texlive/texdir/texmf-dist/fonts/tfm/bitstrea/charter/bchri8r.tfm
 INPUT /opt/texlive/texdir/texmf-dist/fonts/vf/bitstrea/charter/bchr8c.vf
 INPUT outputs/resume.aux
 INPUT outputs/resume.out
