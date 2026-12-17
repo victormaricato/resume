@@ -14,7 +14,7 @@
 
 % Keep the date and description columns aligned across sections.
 \newcommand{\cvsection}[1]{%
-    \par\addvspace{0.64em}%
+    \par\addvspace{0.50em}%
     \rule{2cm}{0.4pt}\\[-0.05em]%
     {\large\textbf{#1}}\par\nobreak\vspace{0.15em}%
 }
@@ -29,9 +29,15 @@
 }
 \newcommand{\cventry}[4]{%
     \cvline{#1}{\textbf{#2}\enspace\textit{#3}\\[0.08em]#4}%
-    \vspace{0.75em}%
+    \vspace{0.60em}%
 }
 \newcommand{\cvlink}[2]{\href{#1}{\underline{#2}}}
+
+% The locations refer to the institutions.
+\newcommand{\school}[4]{%
+    \cvline{#1}{{\small\textbf{#2} · #3\hfill\textit{#4}}}%
+    \vspace{0.11em}%
+}
 
 \begin{document}
 
@@ -41,39 +47,42 @@
 \begin{minipage}[c]{0.44\textwidth}
     \raggedleft\small
     \href{mailto:maricatovictor@gmail.com}{maricatovictor@gmail.com}\\
-    \cvlink{https://victormaricato.me}{victormaricato.me} · \cvlink{https://www.linkedin.com/in/victormaricato/}{LinkedIn} · \cvlink{https://github.com/victormaricato}{GitHub}
+    \cvlink{https://victormaricato.me}{victormaricato.me} · \cvlink{https://www.linkedin.com/in/victormaricato/}{LinkedIn} · \cvlink{https://github.com/victormaricato}{GitHub} · \cvlink{https://scholar.google.com/citations?user=WaAoUqsAAAAJ}{Scholar}
 \end{minipage}
 
 \cvsection{Experience}
 
 \cventry{Sep 2026 -- Present}{Uber}{Senior Machine Learning Engineer}
-    {Cut post-training costs by a factor of 90 in three months. Built a company-wide framework for reward modeling and preference alignment across small language models and decision models. Recovered 4\% of Uber Eats \textit{Order Again} sales by resolving ambiguous catalog matches.}
+    {Built a company-wide framework for reward modeling and preference alignment that cut post-training costs by a factor of 90 in three months.\\[0.19em]
+    Recovered 4\% of Uber Eats \textit{Order Again} sales by matching past orders to the correct items in the current catalog.}
 
 \cventry{Dec 2025 -- Sep 2026}{Sciene}{Lead Machine Learning Engineer}
     {Grew the ML team from one to five engineers. Set the startup's AI strategy and led product experiments that helped it break even in two quarters.}
 
 \cventry{Sep 2022 -- Dec 2025}{Upwork}{Staff Machine Learning Engineer}
-    {Promoted from ML Engineer to Senior (Jan 2024) and Staff (Sep 2024). Delivered over \$60M in revenue impact with small language models. Fine-tuned models to interpret marketplace search queries in under 250~ms.\\
-    Led development of retrieval-augmented generation (RAG) for chat and proposal writing in \cvlink{https://www.upwork.com/uma}{Uma}. Enabled Uma to call platform functions, built data pipelines and evaluated responses with LLM judges.}
+    {\textbf{Promoted twice} from ML Engineer to Senior (Jan 2024) and Staff (Sep 2024).\\[0.14em]
+    Delivered over \$60M in revenue impact with small language models. Fine-tuned models to interpret search queries in under 250~ms. Led deployment of a retrieval model that lifted conversion by 17\% on a key landing page.\\[0.19em]
+    Led development of retrieval-augmented generation (RAG) for chat and proposal writing in \cvlink{https://www.upwork.com/uma}{Uma}. Built data pipelines, enabled function calling and evaluated responses with LLM judges.}
 
 \cventry{Sep 2020 -- Sep 2022}{Mendelics}{Genomics Data Scientist}
-    {Deployed a pathogenic variant predictor with physicians and geneticists. Integrated protein language models into Cromwell and Snakemake workflows.}
+    {Built a variant predictor used in \textit{Teste da Bochechinha}, a newborn screening test. In internal tests, it achieved over 10\% higher sensitivity and nearly twice the specificity of PrimateAI.\\[0.19em]
+    Deployed a SARS-CoV-2 variant tracking pipeline that helped secure a contract with Instituto Butantan.}
 
 \cventry{Apr 2019 -- Sep 2020}{OLX Brasil}{Data Scientist Intern}
-    {Built models to predict churn and suggest listing categories from images. Applied GRUs and Transformers to natural language processing tasks.}
+    {Achieved over 90\% recall on two-week churn predictions for the retention team. Built an NLP library that the real estate team used to track the share of buyer chats showing strong purchase intent.}
 
 \cventry{Dec 2017 -- Apr 2019}{Shell}{Biotechnology Data Scientist}
-    {Increased bioproduct yield by 27.4\% using experimental design and machine learning. Developed infrared spectroscopy models to detect chemical compounds.}
+    {Combined experimental design and neural networks to increase bioproduct yield by 27.4\% with limited lab data. Co-developed a \cvlink{https://doi.org/10.1039/D0AY01585G}{spectroscopy method} to measure biopolymer concentration directly in fermentation broth.}
 
 \cvsection{Education}
 
-\cvline{2026 -- Present}{\textbf{Master of Information and Data Science (MIDS)} · UC Berkeley}
-\cvline{2024 -- 2025}{\textbf{Master's in Health Informatics} · Karolinska Institutet}
-\cvline{2019 -- 2023}{\textbf{BSc in Information Systems} · Federal University of the State of Rio de Janeiro}
-\cvline{2020 -- 2021}{\textbf{Visiting Student in Computer Science (AI)} · Heriot-Watt University}
-\cvline{2014 -- 2018}{\textbf{Technical Degree in Biotechnology} · Federal Institute of Rio de Janeiro}
+\school{2026 -- Present}{UC Berkeley}{Master of Information and Data Science}{Berkeley, USA}
+\school{2024 -- 2025}{Karolinska Institutet}{Master's in Health Informatics}{Stockholm, Sweden}
+\school{2019 -- 2023}{UNIRIO}{BSc in Information Systems}{Rio de Janeiro, Brazil}
+\school{2020 -- 2021}{Heriot-Watt University}{Visiting student in Computer Science (AI)}{Edinburgh, UK}
+\school{2014 -- 2018}{IFRJ}{Technical degree in Biotechnology}{Rio de Janeiro, Brazil}
 
-\cvsection{Research and selected publications}
+\cvsection{Research and publications}
 
 \cvline{Jan 2022 -- Nov 2023}{\textbf{MIT CSAIL} · Undergraduate Research Assistant (volunteer)\\
     Researched protein language models for variant prediction and drug design.}
@@ -81,15 +90,11 @@
 \cvline{2026}{\cvlink{https://arxiv.org/pdf/2608.00144}{Leak It} · Training-data extraction from black-box language models}
 \cvline{2026}{\cvlink{https://www.biorxiv.org/content/10.64898/2026.06.05.729843v1}{GLOF} · A benchmark for gain- and loss-of-function missense variants}
 \cvline{2025}{\cvlink{https://aclanthology.org/2025.emnlp-industry.154/}{DispatchQA} · Function calling in e-commerce · EMNLP Industry Track}
-\cvline{}{\cvlink{https://scholar.google.com/citations?user=WaAoUqsAAAAJ}{More publications on Google Scholar}}
 
-\cvsection{Projects and skills}
+\cvsection{Skills and languages}
 
-\cvline{2026}{Founded \cvlink{https://focusy.co}{Focusy}, a reading assistant for comprehension and speed.}
-\cvline{2024 -- 2025}{Founded \cvlink{https://kannel.ai}{Kannel.AI}, a speech-to-text tool that formats transcripts from prompts.}
-\cvline{Other project}{\cvlink{https://enhancv.me}{enhancv.me}}
-\cvline{Technical}{Python, SQL, Azure Databricks, LLM fine-tuning, model evaluation, MLOps}
-\cvline{Training}{Google Advanced Solutions Lab · DeepLearning.AI LLMOps}
+\cvline{Engineering}{Python, SQL, PyTorch, Spark, AWS SageMaker, Azure Databricks, Neo4j}
+\cvline{Applied ML}{Information retrieval, RAG, LLM fine-tuning, function calling, model evaluation}
 \cvline{Languages}{Portuguese (native) · English (fluent, TOEFL 102) · German (intermediate)}
 
 \end{document}
